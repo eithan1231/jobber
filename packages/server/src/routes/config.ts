@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { getConfigOption } from "~/config.js";
-import { hasSystemSetup } from "~/setup.js";
+import { flagModel } from "~/db/flags.js";
 
 export async function createRouteConfig() {
   const app = new Hono();
@@ -10,7 +10,7 @@ export async function createRouteConfig() {
       success: true,
       data: {
         jobberName: getConfigOption("JOBBER_NAME"),
-        jobberSetup: await hasSystemSetup(),
+        jobberSetup: await flagModel.getFlag("hasAdminRegistered"),
         features: {
           metricsEnabled: getConfigOption("METRICS_PROMETHEUS_QUERY") !== null,
           actionDockerArgumentVolumesEnabled: getConfigOption(
